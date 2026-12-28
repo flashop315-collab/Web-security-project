@@ -1,0 +1,2 @@
+-- Database schema placeholder for Neon Postgres.
+-- Tables to be added following docs/PLAN.md: users, sessions, scans, scan_checks.

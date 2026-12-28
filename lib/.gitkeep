@@ -1,0 +1,1 @@
+# Shared helpers (database connection, authentication, SSRF validation, and passive scanner modules) will live here.
