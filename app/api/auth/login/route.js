@@ -42,8 +42,8 @@ export async function POST(request) {
     const sql = getDb();
 
     const rows = await sql`
-      SELECT id, name, email, password_hash, created_at
-      FROM users
+      SELECT id, name, email, role, password_hash, created_at
+      FROM app.users
       WHERE email = ${email}
       LIMIT 1
     `;
@@ -69,6 +69,7 @@ export async function POST(request) {
       id: userRow.id,
       name: userRow.name,
       email: userRow.email,
+      role: userRow.role,
       created_at: userRow.created_at,
     };
 

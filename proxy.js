@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 
 const SESSION_COOKIE_NAME = "wsrs_session";
-const PROTECTED_PREFIXES = ["/dashboard", "/history", "/tool"];
+const PROTECTED_PREFIXES = ["/dashboard", "/history", "/tool", "/scans"];
 const AUTH_PAGES = ["/login", "/register"];
 
 async function hasValidSession(request) {
@@ -52,5 +52,12 @@ export async function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/history/:path*", "/tool/:path*", "/login", "/register"],
+  matcher: [
+    "/dashboard/:path*",
+    "/history/:path*",
+    "/tool/:path*",
+    "/scans/:path*",
+    "/login",
+    "/register",
+  ],
 };

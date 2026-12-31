@@ -42,7 +42,7 @@ export async function POST(request) {
 
     // Check if an account with this email already exists
     const existing = await sql`
-      SELECT id FROM users WHERE email = ${email} LIMIT 1
+      SELECT id FROM app.users WHERE email = ${email} LIMIT 1
     `;
     if (existing.length > 0) {
       return NextResponse.json(
@@ -55,9 +55,9 @@ export async function POST(request) {
 
     // Insert user and return only safe public columns (never password_hash)
     const inserted = await sql`
-      INSERT INTO users (name, email, password_hash)
+      INSERT INTO app.users (name, email, password_hash)
       VALUES (${name}, ${email}, ${passwordHash})
-      RETURNING id, name, email, created_at
+      RETURNING id, name, email, role, created_at
     `;
 
     const user = inserted[0];
